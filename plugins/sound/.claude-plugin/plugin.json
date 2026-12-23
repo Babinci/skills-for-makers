@@ -1,0 +1,7 @@
+{
+  "name": "sound",
+  "description": "Skills for sound: measure a mix, test a plug-in, work safely with REAPER",
+  "version": "1.0.0",
+  "author": { "name": "Babinci", "url": "https://github.com/Babinci" },
+  "license": "MIT"
+}

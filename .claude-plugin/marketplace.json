@@ -1,0 +1,9 @@
+{
+  "name": "babinci",
+  "owner": { "name": "Babinci" },
+  "metadata": { "description": "Skills for sound and for hard decisions" },
+  "plugins": [
+    { "name": "decide", "source": "./plugins/decide", "description": "Skills for hard decisions: cut, test, find a clever move, ask for one verdict" },
+    { "name": "sound", "source": "./plugins/sound", "description": "Skills for sound: measure a mix, test a plug-in, work safely with REAPER" }
+  ]
+}

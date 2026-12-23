@@ -1,49 +1,114 @@
-# Skills
+# Skills for sound and for hard decisions
 
-Ways of thinking and working, written as skills for AI coding agents. Each one is a small `SKILL.md` that works in
-[Claude Code](https://claude.com/claude-code), [OpenAI Codex](https://developers.openai.com/codex/skills) and
-[OpenCode](https://opencode.ai).
+Seven skills I use with [Claude Code](https://claude.com/claude-code). I make music, record vocals and build plug-ins, so three are about audio. The other four help me decide what to do next.
 
-## Skills
-
-**Thinking**
-
-- **[rick-rubin](./skills/rick-rubin/SKILL.md)**: less, but better. Cut what doesn't earn its place.
-- **[ferriss](./skills/ferriss/SKILL.md)**: compress a stuck decision into one cheap, testable bet with the downside priced. *(Renamed from `tim-ferris`; re-link it if you installed the old name.)*
-- **[odysseus](./skills/odysseus/SKILL.md)**: find one ethical, non-obvious leverage move instead of more force.
-- **[explain-simply](./skills/explain-simply/SKILL.md)**: transfer a working mental model, then check it with one question.
-
-**Operating**
-
-- **[scout](./skills/scout/SKILL.md)**: read-only investigation with a fixed evidence contract: cited, capped, no mutations.
-- **[preflight](./skills/preflight/SKILL.md)**: go/no-go gate before anything costly or hard to undo.
-- **[retrospective](./skills/retrospective/SKILL.md)**: find the first decision where things went wrong, and the smallest fix.
-
-**Audio**
-
-- **[reaper](./skills/reaper/SKILL.md)**: work safely with the REAPER DAW: .rpp files, ReaScript, ReaPack, command-line renders.
+Each skill is a plain text file, and three of them come with a small tool. Nothing runs in the background.
 
 ## Install
 
-Clone the repo, then symlink the skills you want.
+In a terminal, with Claude Code 2.1.275 or newer:
 
 ```bash
-git clone https://github.com/Babinci/skills-unique-thinkers.git ~/repos/skills
-
-# Claude Code
-ln -s ~/repos/skills/skills/rick-rubin ~/.claude/skills/rick-rubin
-
-# Codex
-ln -s ~/repos/skills/skills/rick-rubin ~/.agents/skills/rick-rubin
-
-# OpenCode reads ~/.claude/skills/ automatically, no extra step.
+claude plugin install sound --marketplace Babinci/skills-for-makers
+claude plugin install decide --marketplace Babinci/skills-for-makers
 ```
 
-## Open source, contributions welcome
+Take one or both. Start a new session and ask in your own words, or type the name: `/sound:mix-check`, `/decide:rick-rubin`. To remove one: `claude plugin uninstall sound`.
 
-MIT. Use them, change them, send back what you learned. A new skill needs three things: when to use it, what it
-refuses to do, and one worked example.
+`mix-check` and `plugin-bench` need [uv](https://docs.astral.sh/uv/), and `mix-check` also needs `ffmpeg`. `greek-oracle` needs Python 3.9 or newer.
 
-## License
+## Sound
 
-MIT
+### [mix-check](plugins/sound/skills/mix-check/SKILL.md): numbers before opinions
+
+An agent cannot hear your mix. It can measure it and tell you where to listen: mud, harshness, clicks at edits, kick against 808, mono, loudness, pitch. It also builds a page that switches between two versions at the same loudness. The audio stays on your computer. The numbers and file names go into your Claude chat, like anything else it reads.
+
+> "My kick disappears when the 808 plays."
+
+On a synthetic kick and 808, both at 55 Hz:
+
+| | Loudness | Level around 63 Hz |
+|---|---|---|
+| Kick alone | −18.1 LUFS | −14.2 dB |
+| Kick + 808 | −19.1 LUFS | −15.3 dB |
+| Kick + 808, polarity of the 808 inverted | −11.0 LUFS | −7.1 dB |
+
+The two together were quieter than the kick alone, because they cancelled. Inverting the 808 brought back 8 dB. It also pushed the sum over full scale, so both had to come down by about 3 dB. A real kick and 808 will give you other numbers and maybe another fix.
+
+### [plugin-bench](plugins/sound/skills/plugin-bench/SKILL.md): what does this limiter really do?
+
+It makes 39 test signals. You render them through a limiter, clipper or compressor, and it reads the result: lookahead, release, latency, distortion, aliasing, true peak.
+
+> "What does the attack knob on this limiter change?"
+
+I tried it on the limiter inside FFmpeg 6.1, with the ceiling at 0 dBFS:
+
+| Attack setting | Gain starts moving before the peak | True peak over the ceiling |
+|---|---|---|
+| 1 ms | 1.4 ms | 3.1 dB |
+| 5 ms | 4.9 ms | 3.1 dB |
+| 20 ms | 18.6 ms | 3.1 dB |
+
+So "attack" there is really lookahead, and it does not catch peaks between samples.
+
+### [reaper](plugins/sound/skills/reaper/SKILL.md): safe work with REAPER projects
+
+REAPER projects are text, so an agent can edit them. It can also ruin a session in one save. This is the order of work that keeps your project safe, plus notes on scripts, ReaPack and rendering.
+
+> "Rename the tracks in song.rpp." While REAPER has it open, it works on a copy.
+
+## Decide
+
+### [rick-rubin](plugins/decide/skills/rick-rubin/SKILL.md): what should go?
+
+Less, but better. It looks at a plan, a product or a document as if for the first time and names what stays, what goes and the hardest cut.
+
+> "We keep adding settings to this app. Use rick-rubin."
+
+### [ferriss](plugins/decide/skills/ferriss/SKILL.md): one cheap test
+
+For a decision you keep turning over. It ends with one bet, the worst case with its price, and a small test with a sign to go on and a sign to stop.
+
+> "Paid mixing course, or just start mixing friends' songs? 4 hours a week, 200 euros."
+
+One answer I got began: *"You need repetitions with honest feedback, and a certificate doesn't supply either."* The bet was one friend's song a week. The sign to stop: no visible improvement after three mixes, then spend the money on the course.
+
+### [odysseus](plugins/decide/skills/odysseus/SKILL.md): one clever, honest move
+
+It looks for one move that changes the problem, instead of more work on the same problem. It rejects tricks that need a lie, and it says so when no clever move exists.
+
+> "My free audio tool has no users and I have no ad budget."
+
+The answer: reply to questions people already ask in forums, with a real measurement, and link the tool only where it helps.
+
+### [greek-oracle](plugins/decide/skills/greek-oracle/SKILL.md): a second opinion that can disagree
+
+For a decision that is expensive to undo. Your agent collects the facts and writes its own view into three short files. A script stops passwords, e-mail addresses and local paths. Then a fresh model session, which has not seen your chat, gives one verdict. You see where the two disagree.
+
+> "One repository or two for these skills? Greek oracle this."
+
+The first plan was one package with all seven skills. The Oracle said: one repository, but two packages, because install names are hard to change once people use them. That is why there are two install lines above.
+
+The dossier goes to the model you choose. By default that is Claude Opus on your own account.
+
+## Check the tools
+
+From a copy of this repository:
+
+```bash
+python3 tests/test_oracle.py                                                     # 10 checks, no model is called
+uv run --script plugins/sound/skills/mix-check/scripts/audio_check.py selftest   # finds 10 planted defects
+uv run --script plugins/sound/skills/plugin-bench/scripts/bbb.py selftest        # 8 checks, about 30 s
+```
+
+Tested on Linux. Reports from macOS and Windows are welcome.
+
+## Good to know
+
+- Rick Rubin and Tim Ferriss have nothing to do with this project. The skills are my reading of ideas they talk about in public.
+- `explain-simply`, `preflight`, `retrospective` and `scout` were here before 1.0. They are still in the [older version](https://github.com/Babinci/skills-for-makers/tree/5dde8e5/skills).
+- Found a mistake, or a skill gave you a poor answer? Open an issue and paste what you asked.
+
+## Licence
+
+[MIT](LICENSE). Use them, change them, share them.

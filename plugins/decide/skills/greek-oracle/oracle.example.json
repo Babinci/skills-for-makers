@@ -1,0 +1,7 @@
+{
+  "oracles": {
+    "primary":   {"cmd": ["codex", "exec", "--skip-git-repo-check", "--sandbox", "read-only", "-"], "stdin": true, "timeout": 1800},
+    "secondary": {"cmd": ["claude", "-p", "--model", "opus", "--tools", ""], "stdin": true, "timeout": 1800}
+  },
+  "private_terms": ["your full name", "your company", "client names"]
+}

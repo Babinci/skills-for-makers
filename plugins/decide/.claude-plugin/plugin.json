@@ -1,0 +1,7 @@
+{
+  "name": "decide",
+  "description": "Skills for hard decisions: cut, test, find a clever move, ask for one verdict",
+  "version": "1.0.0",
+  "author": { "name": "Babinci", "url": "https://github.com/Babinci" },
+  "license": "MIT"
+}
