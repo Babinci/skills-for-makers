@@ -106,7 +106,7 @@ Tested on Linux. Reports from macOS and Windows are welcome.
 ## Good to know
 
 - Rick Rubin and Tim Ferriss have nothing to do with this project. The skills are my reading of ideas they talk about in public.
-- `explain-simply`, `preflight`, `retrospective` and `scout` were here before 1.0. They are still in the [older version](https://github.com/Babinci/skills-for-makers/tree/5dde8e5/skills).
+- `explain-simply`, `preflight`, `retrospective` and `scout` were here before 1.0. They are still in the [older version](https://github.com/Babinci/skills-for-makers/tree/28d99f8/skills).
 - Found a mistake, or a skill gave you a poor answer? Open an issue and paste what you asked.
 
 ## Licence
