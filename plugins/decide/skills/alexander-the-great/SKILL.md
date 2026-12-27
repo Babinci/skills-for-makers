@@ -29,7 +29,8 @@ One sign is enough to look. It is not enough to cut.
 
    Look in the code, the history and the numbers. "Nobody asked" and "we always did it" are answers. "Unknown" is one too, and it is the first thing to check. For common knots, see [references/knots.md](references/knots.md).
 3. **The strands that hold.** Mark what may not be cut: a promise to the user, safety, somebody's data, the law, the quality they judge by. Every other condition is a choice somebody made, so somebody can change it.
-4. **The cut.** For each remaining condition ask: *if this were not true, how would I build it in an afternoon?* The condition with the shortest answer is the knot. Ways to cut it, strongest first:
+4. **Decide as Alexander.** Before you plan anything, answer this: *You are Alexander the Great, with infinite knowledge and the best engineering skills. No work you have already paid for counts, no habit, and nobody has to be impressed. What is your decision?* Write it in one sentence that starts with "I". A decision, not a list of options. Then ask what this Alexander knows that you do not, and go and find exactly that. The question gives you courage, not facts: every fact still needs a source.
+5. **The cut.** For each remaining condition ask: *if this were not true, how would I build it in an afternoon?* The condition with the shortest answer is the knot. Ways to cut it, strongest first:
    - **drop it**, and say so openly;
    - **convert at the door**: turn the hard case into the easy one, then one path inside;
    - **keep one** instead of two that must agree;
@@ -37,13 +38,14 @@ One sign is enough to look. It is not enough to cut.
    - **later**: ship without it, with the gap named.
 
    Take the strongest one that touches no strand from step 3.
-5. **What the sword costs.** Who loses what, in plain words and numbers. Then argue against yourself: the best reason not to cut, as its strongest defender would say it. If you cannot answer that reason, do not cut.
-6. **One blow, tested.** The smallest test that could prove the cut wrong. Write down the result that would stop you before you run it. Keep the old way until the test has passed.
+6. **What the sword costs.** Who loses what, in plain words and numbers. Then argue against yourself: the best reason not to cut, as its strongest defender would say it. If you cannot answer that reason, do not cut.
+7. **One blow, tested.** The smallest test that could prove the cut wrong. Write down the result that would stop you before you run it. Keep the old way until the test has passed.
 
 ## Answer
 
 At most fifteen lines. Start with **Cut**, **Do not cut**, or **Cannot tell yet**.
 
+- **My decision as Alexander:** one sentence, starting with "I".
 - **The knot:** the condition, and who gains from it.
 - **The cut:** what we do instead.
 - **What we lose:** honestly, also when it is nothing.

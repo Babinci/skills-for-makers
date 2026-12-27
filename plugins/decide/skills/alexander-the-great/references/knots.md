@@ -1,6 +1,6 @@
 # Knots engineers keep untying
 
-Open this file at step 2 or 4 of the skill. Find the row that looks like your problem, then check it against your own facts. A row is a suspicion, not a verdict.
+Open this file at step 2 or 5 of the skill. Find the row that looks like your problem, then check it against your own facts. A row is a suspicion, not a verdict.
 
 ## Software
 
