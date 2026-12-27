@@ -1,6 +1,6 @@
 # Skills for sound and for hard decisions
 
-Seven skills I use with [Claude Code](https://claude.com/claude-code). I make music, record vocals and build plug-ins, so three are about audio. The other four help me decide what to do next.
+Eight skills I use with [Claude Code](https://claude.com/claude-code). I make music, record vocals and build plug-ins, so three are about audio. The other five help me decide what to do next.
 
 Each skill is a plain text file, and three of them come with a small tool. Nothing runs in the background.
 
@@ -80,6 +80,14 @@ It looks for one move that changes the problem, instead of more work on the same
 > "My free audio tool has no users and I have no ad budget."
 
 The answer: reply to questions people already ask in forums, with a real measurement, and link the tool only where it helps.
+
+### [alexander-the-great](plugins/decide/skills/alexander-the-great/SKILL.md): cut the knot
+
+For the moment when you are stuck and each repair breaks something else. Hard work is often hard because of one condition nobody questions. This skill finds it, asks who gains from it, and cuts it instead of solving it. You get the price, the best reason against, and the one test that would prove the cut wrong. It comes with a list of [knots engineers keep untying](plugins/decide/skills/alexander-the-great/references/knots.md) and of cuts that only look clever.
+
+> "Three designs for merging offline shopping carts failed. Alexander the Great this."
+
+I tried it on made-up cases. For the carts, where 3 users a year met the problem, it said: stop merging, show a "restore these items?" list. For an infusion pump, where a manager wanted to drop the second sensor, it said: do not cut.
 
 ### [greek-oracle](plugins/decide/skills/greek-oracle/SKILL.md): a second opinion that can disagree
 
