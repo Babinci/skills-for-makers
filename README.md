@@ -1,6 +1,6 @@
 # Skills for sound and for hard decisions
 
-Eight skills I use with [Claude Code](https://claude.com/claude-code). I make music, record vocals and build plug-ins, so three are about audio. The other five help me decide what to do next.
+Nine skills I use with [Claude Code](https://claude.com/claude-code). I make music, record vocals and build plug-ins, so three are about audio. The other six help me decide what to do next.
 
 Each skill is a plain text file, and three of them come with a small tool. Nothing runs in the background.
 
@@ -58,6 +58,17 @@ REAPER projects are text, so an agent can edit them. It can also ruin a session 
 > "Rename the tracks in song.rpp." While REAPER has it open, it works on a copy.
 
 ## Decide
+
+### [expert-lexicon](plugins/decide/skills/expert-lexicon/SKILL.md)
+
+> "Make a kitchen look as if somebody just left in a hurry."
+
+A tipped jug gives me the accident. I still need to show when it happened and where the person went. Here’s the small lexicon I’d give the illustrator.
+
+- **Backlighting** catches steam over a mug against a dark cupboard. The drink is still hot.
+- **Leading lines** take the eye along the floorboards, past a crooked chair to the open door.
+
+At postcard size, can you see the steam and follow the way out? The same words guide the prompt and the review.
 
 ### [rick-rubin](plugins/decide/skills/rick-rubin/SKILL.md): what should go?
 
