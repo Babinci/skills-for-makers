@@ -115,7 +115,7 @@ The dossier goes to the model you choose. By default that is Claude Opus on your
 From a copy of this repository:
 
 ```bash
-python3 tests/test_oracle.py                                                     # 10 checks, no model is called
+python3 tests/test_oracle.py                                                     # 12 checks, no model is called
 uv run --script plugins/sound/skills/mix-check/scripts/audio_check.py selftest   # finds 10 planted defects
 uv run --script plugins/sound/skills/plugin-bench/scripts/bbb.py selftest        # 8 checks, about 30 s
 ```

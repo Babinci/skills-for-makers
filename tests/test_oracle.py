@@ -42,7 +42,10 @@ def main():
     expect("a finished dossier passes", run(env, "check", str(d)).returncode == 0)
     # The planted values are split so that a scan of this repository stays clean.
     for label, leak in (("password", "pass" + "word: hunter2hunter2"), ("e-mail", "someone" + "@" + "example.com"),
-                        ("local path", "/ho" + "me/someone/project"), ("private word", "Acme wants this")):
+                        ("local path", "/ho" + "me/someone/project"),
+                        ("windows path", "D:" + chr(92) + "secret" + chr(92) + "project"),
+                        ("bearer token", "Authorization: Bea" + "rer abcdef1234567890"),
+                        ("private word", "Acme wants this")):
         (d / FILES[1]).write_text(GOOD + "\n" + leak + "\n")
         r = run(env, "consult", str(d))
         expect(f"{label} is stopped and nothing is sent",

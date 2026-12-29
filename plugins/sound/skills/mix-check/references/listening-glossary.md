@@ -46,7 +46,7 @@ Fix phrasing: name the tool, the band and the amount, as an editable change ("Be
 |---|---|---|---|
 | **Flams** | onset times of layered hits (numpy on the copy, ms apart) | Bad: 5–30 ms between layers of one hit | Nudge the late layer by the measured ms; keep offsets that are part of the groove |
 | **Drift (timing)** | vocal onsets vs grid per bar | Bad when it walks away from the grid over a phrase | Re-record or stretch markers per word, never a global quantize |
-| **Pitch drift / intonation** | `cents --with praat-parselmouth` start/middle/end per note vs the beat's reference | Good: centre within ±10 cents of the target, slides kept. Bad: flat tails, ±20 cents on held vowels | Note-by-note pitch edit: centre and drift per note |
+| **Pitch drift / intonation** | `uv run --with praat-parselmouth --script scripts/audio_check.py cents` start/middle/end per note vs the beat's reference | Good: centre within ±10 cents of the target, slides kept. Bad: flat tails, ±20 cents on held vowels | Note-by-note pitch edit: centre and drift per note |
 | **Tuning artefacts** | `cents` largest 10 ms jump; listen for warble on held vowels | Bad: robotic steps where natural was wanted | Less correction on the approach, keep modulation, retune speed slower |
 | **Formant shift** | Listen: chipmunk or dull vowels after a large move; `balance` of the note before and after | Bad: voice character changes after > 1–2 semitones | Formant preserve on; smaller move or a re-take |
 | **Glitches / clicks** | `clicks` (time to 0.1 ms, size vs local) | Every event checked by ear and against the edit list | Longer crossfade (5–20 ms), cut at a zero crossing, move the join into a consonant |

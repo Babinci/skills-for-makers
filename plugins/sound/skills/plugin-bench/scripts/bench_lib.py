@@ -117,6 +117,8 @@ def analyze(name, dry, wet, segs, pdc, render_s, dry_s, dur_s, plots):
     a = s['isolated_peaks']['start']
     bx, by = dry[a + 2400:a + 12000, 0], wet[a + 2400:a + 12000, 0]
     makeup = float(np.dot(bx, by) / np.dot(bx, bx))
+    if abs(makeup) <= 1e-12:
+        raise SystemExit(f"{name}: quiet bed in wet render is silent (muted plug-in or wrong file)")
     m['makeup_db'] = float(db(makeup))
     out = wet / makeup  # gain re input
     m['output_sample_peak_dbfs'] = float(db(np.max(np.abs(wet))))

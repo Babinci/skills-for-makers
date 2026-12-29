@@ -470,6 +470,8 @@ def cmd_phase(a):
     x, sr = load(a.file, a.start, a.end)
     if a.other:
         y, sry = load(a.other, a.start, a.end)
+        if sry != sr:
+            sys.exit(f"sample rate mismatch: {sr} vs {sry}; convert first")
         n = min(len(x), len(y))
         rep = {"file": a.file, "other": a.other, "bands": phase_report(x[:n], sr, y[:n]),
                "read": "sum_vs_power < 0 dB in a band = the two parts cancel there (kick/808 phase); > 0 = they add"}

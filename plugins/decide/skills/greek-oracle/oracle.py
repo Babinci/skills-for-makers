@@ -59,8 +59,9 @@ Answer in Markdown with exactly these sections:
 """
 SECRET = re.compile(r"(sk-[A-Za-z0-9_-]{16,}|ghp_[A-Za-z0-9]{20,}|github_pat_\w{20,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{30,}|"
                     r"xox[abpr]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}|"
-                    r"(?i:(password|passwd|api[_-]?key|secret|token)\s*[:=]\s*\S{6,}))")
-PATH = re.compile(r"(/home/\w+|/Users/\w+|/mnt/[a-z]/|[A-Z]:\\\\|~/[\w.]|\$[H]OME/)")
+                    r"(?i:(password|passwd|api[_-]?key|secret|token)\s*[:=]\s*\S{6,}|bearer\s+[A-Za-z0-9._-]{16,})|"
+                    r"[A-Z][A-Z0-9_]*_KEY=\S{6,})")
+PATH = re.compile(r"(/home/\w+|/Users/\w+|/mnt/[a-z]/|[A-Z]:\\|~/[\w.]|\$[H]OME/)")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
 PHONE = re.compile(r"(?<!\d)\+?\d[\d \-]{8,}\d(?!\d)")
 MEDIA = re.compile(r"\.(png|jpe?g|webp|gif|heic|wav|mp3|flac|m4a|ogg|aiff?|mp4|mov)\b", re.I)
